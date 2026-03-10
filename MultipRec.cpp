@@ -33,11 +33,11 @@ int multiplicacaoRecursiva(int x, int y){
     } else if(y == 1){
         return x;
     } else {
-        return multiplicacaoRecursiva(x, (y - 1)) + x;
+        return x + multiplicacaoRecursiva(x, (y - 1));
     }
 }
 
-int multiplicacaoRecursivaCalda(int x, int y){
+int multiplicacaoRecursivaCalda(int x, int y, int contador = 0){
     if(x == 0 || y == 0){
         return 0;
     }
@@ -45,9 +45,9 @@ int multiplicacaoRecursivaCalda(int x, int y){
     if(x == 1){
         return y;
     } else if(y == 1){
-        return x;
+        return contador + x;
     } else {
-        return multiplicacaoRecursivaCalda(x, (y - 1)) + x;
+        return multiplicacaoRecursivaCalda(x, (y - 1), contador + x);
     }
 }
 
@@ -64,4 +64,5 @@ int main(){
     cout << multiplicacaoRecursiva(numeroBase, multiplicador) << "\n";
     cout << multiplicacaoRecursivaCalda(numeroBase, multiplicador);
 
+    return 0;
 }
